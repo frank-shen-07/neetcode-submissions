@@ -341,3 +341,25 @@ def run_tree_codec(mod, vals):
     data = codec.serialize(build_tree(vals))
     assert isinstance(data, str), "serialize must return a string"
     assert tree_to_vals(codec.deserialize(data)) == vals
+
+
+# ------------------------------------------------------------ large inputs
+# A tiny fixed random number generator, so the "large" tests build exactly the
+# same inputs on every machine and every Python version.
+def _lcg(seed):
+    x = (seed * 2654435761 + 12345) % (1 << 64)
+    while True:
+        x = (x * 6364136223846793005 + 1442695040888963407) % (1 << 64)
+        yield x >> 33
+
+
+def rand_ints(n, lo, hi, seed):
+    """n pseudo-random integers in [lo, hi], the same for a given seed."""
+    g = _lcg(seed)
+    span = hi - lo + 1
+    return [lo + next(g) % span for _ in range(n)]
+
+
+def rand_str(n, alphabet, seed):
+    """A pseudo-random string of length n over the given alphabet."""
+    return "".join(alphabet[i] for i in rand_ints(n, 0, len(alphabet) - 1, seed))

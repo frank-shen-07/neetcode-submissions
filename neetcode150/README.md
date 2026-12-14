@@ -4,7 +4,10 @@ Every NeetCode 150 problem, one folder each, grouped by category:
 
 - `question.png`: screenshot of the problem statement from neetcode.io
 - `solution.py`: the Python starter code from the site, ready for your answer
-- `test_NNN_*.py`: autotests built from the examples on the problem page
+- `test_NNN_*.py`: autotests: the examples from the problem page, plus edge cases, random
+  inputs (made once with a fixed seed) and, for many problems, a few large inputs. Every
+  expected answer was checked against a reference solution, and against a brute-force
+  solution where one is practical.
 
 Your NeetCode-synced submissions in `Data Structures & Algorithms/` are untouched.
 
@@ -15,6 +18,7 @@ pip install pytest
 pytest neetcode150                                   # everything
 pytest neetcode150/01-arrays-hashing                 # one category
 pytest neetcode150/01-arrays-hashing/001-duplicate-integer   # one problem
+pytest neetcode150 -m "not large"                     # skip the big performance inputs
 ```
 
 Run these from the repository root. Every test fails until you fill in `solution.py` (a few
