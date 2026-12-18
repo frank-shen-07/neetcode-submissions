@@ -11,20 +11,63 @@ Every NeetCode 150 problem, one folder each, grouped by category:
 
 Your NeetCode-synced submissions in `Data Structures & Algorithms/` are untouched.
 
-## Running the tests
+## Setting up
+
+The folder sets up its own Python environment in `neetcode150/.venv`, so it does not touch
+anything else on your computer. You need Python 3.8 or newer. Run this once:
 
 ```bash
-pip install pytest
-pytest neetcode150                                   # everything
-pytest neetcode150/01-arrays-hashing                 # one category
-pytest neetcode150/01-arrays-hashing/001-duplicate-integer   # one problem
-pytest neetcode150 -m "not large"                     # skip the big performance inputs
+cd neetcode150
+./setup.sh          # macOS / Linux
+setup.bat           # Windows (or double-click it)
 ```
 
-Run these from the repository root. Every test fails until you fill in `solution.py` (a few
-empty-answer examples pass by chance). Problems that accept answers in any order, or any valid
-answer, are compared that way. Linked lists, trees and graphs are built from the example
-inputs for you by `nc_support.py`.
+`.venv` stays out of git (see `.gitignore`), because a venv only works on the computer that
+built it. On a new computer, run the setup again.
+
+## Running the tests
+
+From inside `neetcode150`:
+
+```bash
+./test.sh                                            # everything
+./test.sh 01-arrays-hashing                          # one category
+./test.sh 01-arrays-hashing/001-duplicate-integer    # one problem
+./test.sh -m "not large"                             # skip the big performance inputs
+```
+
+On Windows use `test.bat` the same way. `test.sh` and `test.bat` run the setup first if
+`.venv` doesn't exist yet, and pass anything after them straight to pytest.
+
+If you prefer, activate the venv and use pytest directly, from this folder or the repo root:
+
+```bash
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pytest                           # inside neetcode150
+pytest neetcode150               # from the repository root
+```
+
+Every test fails until you fill in `solution.py` (a few empty-answer examples pass by chance).
+Problems that accept answers in any order, or any valid answer, are compared that way. Linked
+lists, trees and graphs are built from the example inputs for you by `nc_support.py`.
+
+## Trying a solution by hand
+
+`solution.py` only defines the `Solution` class, so running it on its own prints nothing. To try
+your own input, add a few lines at the bottom and run the file with the venv's Python:
+
+```python
+if __name__ == "__main__":
+    print(Solution().hasDuplicate([1, 2, 3, 3]))
+```
+
+```bash
+.venv/bin/python 01-arrays-hashing/001-duplicate-integer/solution.py
+# Windows: .venv\Scripts\python 01-arrays-hashing\001-duplicate-integer\solution.py
+```
+
+The setup lets the venv's Python find `nc_support.py` from any folder, so the linked list, tree
+and graph helpers work here too (for example `from nc_support import build_list, build_tree`).
 
 ## Problems
 
