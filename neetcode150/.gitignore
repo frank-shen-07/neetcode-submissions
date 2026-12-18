@@ -1,0 +1,5 @@
+# The venv is built on each computer by setup.sh / setup.bat, so it stays out of git.
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc

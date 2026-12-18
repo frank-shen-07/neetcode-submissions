@@ -73,4 +73,4 @@ Manage your sync preferences at [neetcode.io/profile/github](https://neetcode.io
 
 ## NeetCode 150 practice set
 
-The `neetcode150/` folder has every NeetCode 150 problem with a screenshot of the question, Python starter code and autotests. Run them with `pytest neetcode150` (see [neetcode150/README.md](neetcode150/README.md)).
+The `neetcode150/` folder has every NeetCode 150 problem with a screenshot of the question, Python starter code and autotests. It sets up its own venv: run `./setup.sh` (or `setup.bat` on Windows) inside `neetcode150` once, then `./test.sh` to run the tests (see [neetcode150/README.md](neetcode150/README.md)).
