@@ -25,8 +25,5 @@ rem Lets the venv's Python import nc_support from anywhere, so a solution.py can
 ".venv\Scripts\python.exe" -c "import os, sysconfig; open(os.path.join(sysconfig.get_paths()['purelib'], 'neetcode150.pth'), 'w').write(os.getcwd() + '\n')" || exit /b 1
 
 echo.
-echo Done. From this folder you can now run:
-echo   test.bat                                          (every problem)
-echo   test.bat 01-arrays-hashing\001-duplicate-integer  (one problem)
-echo or activate the venv first with  .venv\Scripts\activate  and then use pytest
+echo Done. Activate the venv with  .venv\Scripts\activate  and then run pytest in this folder.
 endlocal
