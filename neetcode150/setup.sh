@@ -30,6 +30,6 @@ fi
 
 echo
 echo "Done. From this folder you can now run:"
-echo "  ./test.sh                                        # every problem"
-echo "  ./test.sh 01-arrays-hashing/001-duplicate-integer   # one problem"
-echo "or activate the venv first with:  source .venv/bin/activate   then use pytest"
+echo "  pytest                                           # every problem (after activating)"
+echo "  pytest 01-arrays-hashing/001-duplicate-integer   # one problem"
+echo "Activate the venv first with:  source .venv/bin/activate"

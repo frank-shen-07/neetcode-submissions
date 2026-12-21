@@ -1,4 +1,5 @@
-# The venv is built on each computer by setup.sh / setup.bat, so it stays out of git.
+# The optional venv is built on each computer by setup.sh / setup.bat, so it stays out of git.
+# _vendor/ (the bundled pytest) is committed on purpose.
 .venv/
 __pycache__/
 .pytest_cache/

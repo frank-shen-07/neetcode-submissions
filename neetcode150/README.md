@@ -11,23 +11,11 @@ Every NeetCode 150 problem, one folder each, grouped by category:
 
 Your NeetCode-synced submissions in `Data Structures & Algorithms/` are untouched.
 
-## Setting up
-
-The folder sets up its own Python environment in `neetcode150/.venv`, so it does not touch
-anything else on your computer. You need Python 3.8 or newer. Run this once:
-
-```bash
-cd neetcode150
-./setup.sh          # macOS / Linux
-setup.bat           # Windows (or double-click it)
-```
-
-`.venv` stays out of git (see `.gitignore`), because a venv only works on the computer that
-built it. On a new computer, run the setup again.
-
 ## Running the tests
 
-From inside `neetcode150`:
+Nothing to install. The folder carries its own copy of pytest in `_vendor/`, so it works on
+any Mac, Linux or Windows computer that has Python 3.9 or newer (the `python3` that comes with
+macOS is fine). From inside `neetcode150`:
 
 ```bash
 ./test.sh                                            # everything
@@ -36,38 +24,51 @@ From inside `neetcode150`:
 ./test.sh -m "not large"                             # skip the big performance inputs
 ```
 
-On Windows use `test.bat` the same way. `test.sh` and `test.bat` run the setup first if
-`.venv` doesn't exist yet, and pass anything after them straight to pytest.
-
-If you prefer, activate the venv and use pytest directly, from this folder or the repo root:
-
-```bash
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pytest                           # inside neetcode150
-pytest neetcode150               # from the repository root
-```
+`./test.sh` is a shortcut for `python3 run_tests.py`, which takes the same arguments and also
+works from the repository root (`python3 neetcode150/run_tests.py`). On Windows use `test.bat`
+the same way. Anything after the command goes straight to pytest.
 
 Every test fails until you fill in `solution.py` (a few empty-answer examples pass by chance).
 Problems that accept answers in any order, or any valid answer, are compared that way. Linked
 lists, trees and graphs are built from the example inputs for you by `nc_support.py`.
 
+On Python 3.9, `Counter` objects that differ only by keys counted 0 are not equal (3.10 and
+later ignore those keys), so remove zero counts before comparing if you use that trick.
+
+## Optional: a venv
+
+If you would rather have pytest in a virtual environment, `./setup.sh` (or `setup.bat` on
+Windows) builds one in `neetcode150/.venv`. It stays out of git, because a venv only works on
+the computer that built it. After that, `source .venv/bin/activate` and plain `pytest` works,
+from this folder or from the repository root (`pytest neetcode150`).
+
 ## Trying a solution by hand
 
 `solution.py` only defines the `Solution` class, so running it on its own prints nothing. To try
-your own input, add a few lines at the bottom and run the file with the venv's Python:
+your own input, add a few lines at the bottom:
 
 ```python
 if __name__ == "__main__":
     print(Solution().hasDuplicate([1, 2, 3, 3]))
 ```
 
+Then run it from inside `neetcode150`. `PYTHONPATH=.` lets linked list, tree and graph problems
+find `nc_support.py` (and its helpers such as `build_list` and `build_tree`):
+
 ```bash
-.venv/bin/python 01-arrays-hashing/001-duplicate-integer/solution.py
-# Windows: .venv\Scripts\python 01-arrays-hashing\001-duplicate-integer\solution.py
+PYTHONPATH=. python3 01-arrays-hashing/001-duplicate-integer/solution.py
+# Windows (PowerShell): $env:PYTHONPATH="."; py 01-arrays-hashing\001-duplicate-integer\solution.py
 ```
 
-The setup lets the venv's Python find `nc_support.py` from any folder, so the linked list, tree
-and graph helpers work here too (for example `from nc_support import build_list, build_tree`).
+## Updating the bundled pytest
+
+`_vendor/` holds pytest 8.4.2 and the pure-Python packages it needs (iniconfig, packaging,
+pluggy, pygments, plus colorama, exceptiongroup, tomli and typing_extensions for Windows and
+Python 3.9 and 3.10). To refresh it, install with the oldest Python you want to support:
+
+```bash
+rm -rf _vendor && python3.9 -m pip install --target _vendor --no-compile --only-binary=:all: "pytest==8.4.2" "colorama>=0.4.6" && rm -rf _vendor/bin
+```
 
 ## Problems
 
